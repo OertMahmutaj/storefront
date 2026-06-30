@@ -8,53 +8,28 @@ export default function Header({ onCartClick }) {
   const { count } = useCart();
   return (
     <header className="site-header">
-      <Link href="/" style={{ textDecoration: "none", color: "inherit", flexShrink: 0 }}>
-        <div style={{ fontFamily: "Georgia, serif", fontSize: 22, letterSpacing: 1, fontWeight: 600 }}>
-          Lumière&nbsp;<span style={{ color: "#B6664B", fontStyle: "italic" }}>Botanique</span>
-        </div>
-      </Link>
       <nav className="site-nav">
-        <Link href="/renewal" style={{ textDecoration: "none", color: "inherit", cursor: "pointer" }}>Renewal</Link>
-        <Link href="/purify" style={{ textDecoration: "none", color: "inherit", cursor: "pointer" }}>Purify</Link>
-        <Link href="/radiance" style={{ textDecoration: "none", color: "inherit", cursor: "pointer" }}>Radiance</Link>
+        <Link href="/renewal">Renewal</Link>
+        <Link href="/purify">Purify</Link>
+        <Link href="/radiance">Radiance</Link>
       </nav>
-      <button
-        onClick={onCartClick}
-        style={{
-          position: "relative",
-          background: "none",
-          border: "1px solid #3A2E28",
-          borderRadius: 999,
-          padding: "8px 16px",
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          cursor: "pointer",
-          fontSize: 14,
-          color: "#3A2E28",
-          flexShrink: 0,
-        }}
-      >
-        <ShoppingBag size={16} />
-        Bag
-        {count > 0 && (
-          <span
-            style={{
-              background: "#B6664B",
-              color: "#fff",
-              borderRadius: 999,
-              fontSize: 11,
-              width: 18,
-              height: 18,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            {count}
-          </span>
-        )}
-      </button>
+
+      <Link href="/" className="site-logo">Sinani</Link>
+
+      <div className="header-right">
+        <button
+          onClick={onCartClick}
+          style={{ background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 6, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", position: "relative" }}
+        >
+          <ShoppingBag size={15} />
+          Bag
+          {count > 0 && (
+            <span style={{ background: "#1a1a1a", color: "#fff", borderRadius: "50%", fontSize: 10, width: 16, height: 16, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              {count}
+            </span>
+          )}
+        </button>
+      </div>
     </header>
   );
 }

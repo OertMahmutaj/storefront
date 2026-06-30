@@ -1,61 +1,49 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer className="site-footer" style={{ borderTop: "1px solid #E9DDD2", background: "#F4EFE9", padding: "48px 32px 32px" }}>
-      <div className="footer-grid" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 40 }}>
-        
-        <div className="footer-brand">
-          <div style={{ fontFamily: "Georgia, serif", fontSize: 20, letterSpacing: 1, marginBottom: 12 }}>
-            Lumière <span style={{ color: "#B6664B", fontStyle: "italic" }}>Botanique</span>
-          </div>
-          <p style={{ fontSize: 13, color: "#6B5B50", lineHeight: 1.7, margin: 0 }}>
-            Small-batch skincare blending native botanicals with modern dermatology.
+    <footer className="site-footer">
+      <div className="footer-grid">
+        <div>
+          <p style={{ fontFamily: "var(--font-serif)", fontSize: 18, marginBottom: 12 }}>Sinani</p>
+          <p style={{ fontSize: 13, color: "#666", lineHeight: 1.7, margin: 0 }}>
+            Small-batch skincare built on native botanicals and clean science.
           </p>
         </div>
-
         <div>
-          <p style={{ fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "#A98F7C", marginBottom: 14 }}>Collections</p>
+          <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 16, color: "#aaa" }}>Collections</p>
           {["Renewal", "Purify", "Radiance"].map((line) => (
-            <a key={line} href={`/${line.toLowerCase()}`} style={{ display: "block", fontSize: 14, color: "#3A2E28", textDecoration: "none", marginBottom: 8 }}>
+            <Link key={line} href={`/${line.toLowerCase()}`} style={{ display: "block", fontSize: 13, color: "#1a1a1a", textDecoration: "none", marginBottom: 10 }}>
               {line}
-            </a>
+            </Link>
           ))}
         </div>
-
         <div>
-          <p style={{ fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "#A98F7C", marginBottom: 14 }}>Help</p>
+          <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 16, color: "#aaa" }}>Help</p>
           {["Shipping & returns", "Ingredients glossary", "Skin type guide", "Contact us"].map((item) => (
-            <a key={item} href="#" style={{ display: "block", fontSize: 14, color: "#3A2E28", textDecoration: "none", marginBottom: 8 }}>
+            <a key={item} href="#" style={{ display: "block", fontSize: 13, color: "#1a1a1a", textDecoration: "none", marginBottom: 10 }}>
               {item}
             </a>
           ))}
         </div>
-
         <div>
-          <p style={{ fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "#A98F7C", marginBottom: 14 }}>Stay in touch</p>
-          <p style={{ fontSize: 13, color: "#6B5B50", marginBottom: 14, lineHeight: 1.6 }}>New formulas, rituals, and slow-beauty notes — straight to your inbox.</p>
-          <div style={{ display: "flex", gap: 8 }}>
+          <p style={{ fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 16, color: "#aaa" }}>Newsletter</p>
+          <p style={{ fontSize: 13, color: "#666", marginBottom: 16, lineHeight: 1.6 }}>New arrivals and slow-beauty notes.</p>
+          <div style={{ display: "flex" }}>
             <input
               type="email"
-              placeholder="your@email.com"
-              style={{
-                flex: 1, fontSize: 13, padding: "8px 12px",
-                border: "1px solid #D8CCC0", borderRadius: 999,
-                background: "#FBF6F1", color: "#3A2E28", outline: "none",
-              }}
+              placeholder="Email address"
+              style={{ flex: 1, fontSize: 13, padding: "10px 12px", border: "1px solid #e8e8e8", outline: "none", background: "#fff" }}
             />
-            <button style={{
-              background: "#3A2E28", color: "#FBF6F1", border: "none",
-              borderRadius: 999, padding: "8px 16px", fontSize: 13, cursor: "pointer",
-            }}>
+            <button style={{ background: "#1a1a1a", color: "#fff", border: "none", padding: "10px 16px", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer" }}>
               Join
             </button>
           </div>
         </div>
       </div>
-
-      <div className="footer-bottom" style={{ maxWidth: 1080, margin: "40px auto 0", paddingTop: 24, borderTop: "1px solid #E9DDD2", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: 12, color: "#A98F7C" }}>
-        <span>© {new Date().getFullYear()} Lumière Botanique. All rights reserved.</span>
-        <span>Cruelty-free · Dermatologist formulated · Sustainably sourced</span>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Sinani Cosmetics. All rights reserved.</span>
+        <span>Cruelty-free · Clean ingredients · Sustainably sourced</span>
       </div>
     </footer>
   );
