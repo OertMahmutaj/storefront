@@ -1,9 +1,9 @@
 export default function Footer() {
   return (
-    <footer style={{ borderTop: "1px solid #E9DDD2", background: "#F4EFE9", padding: "48px 32px 32px" }}>
-      <div style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 40 }}>
+    <footer className="site-footer" style={{ borderTop: "1px solid #E9DDD2", background: "#F4EFE9", padding: "48px 32px 32px" }}>
+      <div className="footer-grid" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 40 }}>
         
-        <div>
+        <div className="footer-brand">
           <div style={{ fontFamily: "Georgia, serif", fontSize: 20, letterSpacing: 1, marginBottom: 12 }}>
             Lumière <span style={{ color: "#B6664B", fontStyle: "italic" }}>Botanique</span>
           </div>
@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1080, margin: "40px auto 0", paddingTop: 24, borderTop: "1px solid #E9DDD2", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: 12, color: "#A98F7C" }}>
+      <div className="footer-bottom" style={{ maxWidth: 1080, margin: "40px auto 0", paddingTop: 24, borderTop: "1px solid #E9DDD2", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12, fontSize: 12, color: "#A98F7C" }}>
         <span>© {new Date().getFullYear()} Lumière Botanique. All rights reserved.</span>
         <span>Cruelty-free · Dermatologist formulated · Sustainably sourced</span>
       </div>
